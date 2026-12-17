@@ -41,6 +41,7 @@ function render(s){state=s;window.asasState=s;if(!enabled)return;$('touch-card-a
  $('touch-map-modal').hidden=!s.map;
  const card=!s.started||s.paused||s.phase==='Failed';
  $('touch-card').hidden=!card||s.map;
+ $('touch-card').classList.toggle('failed',s.started&&!s.paused&&s.phase==='Failed');
  $('touch-card-title').textContent=!s.started?'Asas & Pesca':s.paused?'Jogo pausado':'Nova aproximação';
  $('touch-card-text').textContent=!s.started?'Pilote o hidroavião, pouse no reservatório e pesque. Você pode segurar dois botões ao mesmo tempo.':s.paused?'Toque em Continuar para voltar ao jogo.':text.replaceAll('R para reiniciar','Toque abaixo para reiniciar');
  cardAction=s.paused?'pause':'start';$('touch-card-action').textContent=s.paused?'Continuar':s.started?'Voar novamente':'Começar voo';
