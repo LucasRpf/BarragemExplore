@@ -7,13 +7,24 @@ function clear(){for(const id of [...holds.keys()])release(id);send('clear');}
 function press(event,button,action){if(button.disabled||!state||!state.started||state.paused||state.map)return;event.preventDefault();holds.set(event.pointerId,{action,button});button.setPointerCapture(event.pointerId);button.classList.add('pressed');send(action+':1');}
 function enable(){enabled=true;document.body.classList.add('mobile');if(instance){$('touch-ui').hidden=false;send('touch:on');}}
 function arrow(ctx,x,y,yaw,size){ctx.save();ctx.translate(x,y);ctx.rotate(yaw*Math.PI/180);ctx.fillStyle='#0a2026';ctx.strokeStyle='#fff';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,0,size*1.25,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#ffd348';ctx.beginPath();ctx.moveTo(0,-size);ctx.lineTo(size*.7,size*.75);ctx.lineTo(0,size*.35);ctx.lineTo(-size*.7,size*.75);ctx.closePath();ctx.fill();ctx.restore();}
-function paintMap(){if(!state||!mapImage||!mapImage.complete)return;
+// Keep the controls and map visible when the game goes fullscreen.
+$('game').appendChild($('touch-ui'));
+const shore=new Image();
+shore.onload=paintMap;
+shore.src='barragem.png';
+function paintMap(){
+ const image=shore.naturalWidth?shore:mapImage;
+ if(!state||!image?.naturalWidth)return;
  const s=state,full=$('touch-map-canvas'),ctx=full.getContext('2d'),w=s.worldWidth,d=s.worldDepth;
- ctx.drawImage(mapImage,0,0,full.width,full.height);arrow(ctx,(s.x/w+.5)*full.width,(.5-s.z/d)*full.height,s.yaw,9);
+ if(s.map){
+  ctx.drawImage(image,0,0,full.width,full.height);
+  arrow(ctx,(s.x/w+.5)*full.width,(.5-s.z/d)*full.height,s.yaw,13);
+  return;
+ }
  const mini=$('touch-mini-canvas'),m=mini.getContext('2d'),range=1400,depth=range*160/228;
  const cx=Math.max(-w/2+range/2,Math.min(w/2-range/2,s.x)),cz=Math.max(-d/2+depth/2,Math.min(d/2-depth/2,s.z));
- const sx=((cx-range/2)/w+.5)*mapImage.width,sy=(.5-(cz+depth/2)/d)*mapImage.height;
- m.drawImage(mapImage,sx,sy,range/w*mapImage.width,depth/d*mapImage.height,0,0,mini.width,mini.height);
+ const sx=((cx-range/2)/w+.5)*image.width,sy=(.5-(cz+depth/2)/d)*image.height;
+ m.drawImage(image,sx,sy,range/w*image.width,depth/d*image.height,0,0,mini.width,mini.height);
  arrow(m,(s.x-cx+range/2)/range*mini.width,(cz+depth/2-s.z)/depth*mini.height,s.yaw,7);
 }
 function render(s){state=s;window.asasState=s;if(!enabled)return;$('touch-card-action').disabled=false;
