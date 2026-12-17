@@ -1,0 +1,54 @@
+[hidden]{display:none!important}
+body.mobile{overflow:hidden;overscroll-behavior:none}
+body.mobile main{max-width:none;margin:0;padding:0}
+body.mobile main>header,body.mobile main>footer{display:none}
+body.mobile #game{width:100vw;height:100vh;height:100dvh;aspect-ratio:auto;border-radius:0}
+body.mobile canvas{touch-action:none}
+#game:fullscreen{width:100vw;height:100vh;border-radius:0}
+#touch-ui{position:absolute;inset:0;pointer-events:none;font:13px system-ui,sans-serif;color:#fff;--touch-bg:rgba(9,28,34,.82);--gold:#ffd25c}
+#touch-ui button,#touch-ui a{pointer-events:auto;min-height:46px;min-width:46px;border:1px solid rgba(218,239,226,.35);border-radius:10px;background:var(--touch-bg);color:white;font:600 14px system-ui;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;padding:8px 12px}
+#touch-ui button:disabled{opacity:.5}
+#touch-ui button.pressed,#touch-ui button:active{background:#4f735a;border-color:#ffe08b;box-shadow:0 0 0 2px rgba(255,211,92,.2)}
+#touch-ui button.gold{background:#edc558;color:#10272b;border-color:#ffe292}
+#touch-ui button small{display:block;font-size:10px;font-weight:500}
+#touch-mission{position:absolute;top:max(8px,env(safe-area-inset-top));left:max(10px,env(safe-area-inset-left));background:var(--touch-bg);padding:9px 12px;border-radius:9px;width:min(40vw,270px);max-height:95px;overflow:hidden}
+#touch-mission strong{display:block;color:var(--gold);font-size:14px;margin-bottom:3px}
+#touch-message{display:block;font-size:11px;line-height:1.35}
+#touch-toolbar{display:flex;gap:6px;position:absolute;right:max(10px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top))}
+#touch-minimap{position:absolute;right:max(10px,env(safe-area-inset-right));top:64px;padding:3px!important;width:110px;height:86px;overflow:hidden}
+#touch-mini-canvas{width:100%;height:100%}
+#touch-minimap span{position:absolute;top:5px;right:5px;font-size:10px;text-shadow:0 1px 2px #000}
+#touch-stats{position:absolute;bottom:max(9px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--touch-bg);padding:7px 12px;border-radius:9px;font-size:11px;white-space:nowrap}
+#touch-dpad{position:absolute;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,52px);gap:5px}
+#touch-dpad button{padding:4px;font-size:19px}
+#touch-dpad .up{grid-column:2;grid-row:1}
+#touch-dpad .left{grid-column:1;grid-row:2}
+#touch-dpad .down{grid-column:2;grid-row:2}
+#touch-dpad .right{grid-column:3;grid-row:2}
+#touch-engine{position:absolute;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));display:grid;grid-template-columns:48px repeat(2,50px);grid-template-rows:repeat(2,50px);align-items:center;gap:6px}
+#touch-engine span{font-size:10px;text-align:right;text-shadow:0 1px 2px #000}
+#touch-engine button{font-size:23px;padding:4px}
+#touch-fishing{position:absolute;bottom:max(48px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:240px;text-align:center}
+#touch-fish-action{min-width:190px;min-height:54px!important;font-size:16px!important}
+#touch-tension{background:var(--touch-bg);padding:8px 12px;border-radius:10px;margin-bottom:8px;text-align:left}
+#touch-tension label{display:flex;justify-content:space-between}
+#touch-tension>div{height:12px;margin:6px 0;background:linear-gradient(to right,#254d39 0 80%,#ae4131 80%);border-radius:4px;overflow:hidden}
+#touch-tension-fill{display:block;width:25%;height:100%;background:#f3d471;border-right:3px solid #fff}
+#touch-tension small{font-size:10px}
+#touch-results{position:absolute;bottom:max(48px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);text-align:center;width:min(94vw,500px)}
+#touch-results>div{display:flex;justify-content:center;gap:8px}
+#touch-decision{display:block;text-shadow:0 1px 2px black;margin-bottom:7px}
+.touch-card{pointer-events:auto;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(380px,calc(100% - 28px));background:rgba(9,28,34,.96);padding:18px 20px;border-radius:12px;border:1px solid #6f8a7a;text-align:center}
+.touch-card h2{font-size:20px;color:var(--gold);margin:0 0 8px}
+.touch-card p{font-size:13px;line-height:1.5;margin:8px 0 14px}
+.touch-modal{pointer-events:auto;position:absolute;inset:0;z-index:20;background:rgba(5,19,25,.97);display:flex;align-items:center;justify-content:center;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.touch-modal>div{width:min(700px,100%);text-align:center}
+.touch-modal header{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px}
+#touch-map-canvas{width:auto;max-width:100%;height:auto;max-height:calc(100dvh - 100px);display:block;margin:auto;object-fit:contain}
+#touch-map-modal p{font-size:11px;margin:6px 0 0}
+#touch-photo-image{display:block;max-width:100%;max-height:calc(100dvh - 130px);margin:0 auto 8px;border-radius:8px;object-fit:contain}
+#touch-photo-download{display:inline-flex;align-items:center;text-decoration:none;justify-content:center}
+#touch-rotate{display:none}
+@media(orientation:portrait){#touch-rotate{display:block;position:absolute;top:155px;left:50%;transform:translateX(-50%);background:var(--touch-bg);border-radius:7px;padding:7px 12px;font-size:11px;width:240px;text-align:center}#touch-mission{width:45vw;max-height:115px}#touch-toolbar{gap:3px}#touch-toolbar button{padding:6px;min-width:44px;font-size:12px}#touch-stats{bottom:132px;font-size:10px}#touch-fishing,#touch-results{bottom:54px}}
+@media(max-height:360px) and (orientation:landscape){#touch-minimap{height:70px;width:94px;top:60px}#touch-mission{max-height:70px}#touch-dpad{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,46px)}#touch-engine{grid-template-columns:42px repeat(2,46px);grid-template-rows:repeat(2,46px)}}
+

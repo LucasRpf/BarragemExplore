@@ -1,0 +1,11 @@
+ÁRVORES
+Tree low poly lowpoly — 00amza
+https://sketchfab.com/3d-models/tree-low-poly-lowpoly-73201f05280d48dcb10ed4ca362d69f8
+CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
+Adaptações: conversão GLB para OBJ, variantes separadas, escala normalizada, materiais e distribuição procedural.
+
+HIDROAVIÃO
+Modelo OBJ e texturas do arquivo floatplane.zip fornecido pelo usuário.
+
+REFERÊNCIA VISUAL
+Imagem gerada com imagegen no protótipo anterior; usada como direção artística.

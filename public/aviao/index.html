@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="TemplateData/favicon.ico"><title>Asas &amp; Pesca — Jogue online</title><meta name="description" content="Pilote um hidroavião, explore o reservatório e pesque. Pilote e pesque no computador ou no celular.">
+<link rel="stylesheet" href="mobile.css?v=1"><style>
+*{box-sizing:border-box}body{margin:0;background:#0c1c26;color:#edf4ee;font:15px system-ui,sans-serif}
+main{max-width:1320px;margin:auto;padding:16px 20px}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:16px}h1{font-size:22px;margin:0}button,a{color:inherit}button{background:#294439;border:1px solid #55735e;border-radius:6px;padding:9px 15px;cursor:pointer}button:disabled{opacity:.5;cursor:wait}
+#game{position:relative;width:100%;aspect-ratio:16/9;background:#132b36;border-radius:8px;overflow:hidden}
+canvas{display:block;width:100%;height:100%;outline:none}canvas:fullscreen{width:100vw;height:100vh;object-fit:contain;background:#000}
+#loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#132b36;text-align:center;padding:24px}
+progress{display:block;width:min(320px,70vw);height:14px;margin:16px auto;accent-color:#edc955}#message{max-width:540px}#retry{display:none;margin:16px auto}
+footer{line-height:1.7;color:#bdcdc7;margin-top:12px;font-size:13px}footer p{margin:4px 0}footer a{color:#f0d680}
+@media(max-width:700px){main{padding:12px 8px}h1{font-size:18px}}
+</style></head><body><main>
+<header><h1>Asas &amp; Pesca</h1><button id="fullscreen" disabled>Tela cheia</button></header>
+<div id="game"><canvas id="unity-canvas" width="1280" height="720" tabindex="0" aria-label="Jogo Asas e Pesca"></canvas>
+<div id="loading"><div><strong id="message">Carregando o jogo…</strong><progress id="progress" value="0" max="1"></progress><span id="percent">0%</span><button id="retry" onclick="location.reload()">Tentar novamente</button></div></div></div>
+<footer><p>No celular, vire a tela de lado e use os botões de toque. No computador, clique no jogo para ativar o teclado.</p>
+<p>W/S subir e descer · A/D virar · Shift/Z potência · ↓/↑ flaps · Espaço pescar · M mapa · P pausa · R reiniciar</p>
+<p>Protótipo em desenvolvimento · <a href="creditos.html">Créditos</a></p></footer></main>
+<div id="touch-ui" hidden>
+ <div id="touch-mission"><strong id="touch-title">Asas &amp; Pesca</strong><span id="touch-message">Preparando os controles…</span></div>
+ <nav id="touch-toolbar" aria-label="Opções do jogo">
+  <button id="touch-map" data-command="map">Mapa</button><button id="touch-pause" data-command="pause">Pausa</button><button id="touch-restart" data-command="restart" aria-label="Reiniciar voo">↻</button>
+ </nav>
+ <button id="touch-minimap" data-command="map" aria-label="Ampliar mapa"><canvas id="touch-mini-canvas" width="168" height="118"></canvas><span>N ↑</span></button>
+ <div id="touch-stats" aria-live="off"></div>
+ <div id="touch-flight">
+  <div id="touch-dpad" aria-label="Pilotagem">
+   <button class="up" data-hold="up" aria-label="Subir">▲<small>Subir</small></button>
+   <button class="left" data-hold="left" aria-label="Virar à esquerda">◀</button>
+   <button class="down" data-hold="down" aria-label="Descer">▼<small>Descer</small></button>
+   <button class="right" data-hold="right" aria-label="Virar à direita">▶</button>
+  </div>
+  <div id="touch-engine">
+   <span>Potência</span><button data-hold="powerdown" aria-label="Diminuir potência">−</button><button data-hold="powerup" aria-label="Aumentar potência">+</button>
+   <span>Flaps</span><button data-command="flaps:less" aria-label="Recolher flaps">−</button><button data-command="flaps:more" aria-label="Baixar flaps">+</button>
+  </div>
+ </div>
+ <section id="touch-fishing" hidden>
+  <div id="touch-tension" hidden><label>Tensão <span id="touch-progress"></span></label><div><i id="touch-tension-fill"></i></div><small>Solte o botão para aliviar a linha.</small></div>
+  <button id="touch-fish-action" class="gold">Pescar</button>
+ </section>
+ <section id="touch-results" hidden><span id="touch-decision"></span><div><button id="touch-keep" data-command="keep">Guardar</button><button id="touch-release" data-command="release">Soltar peixe</button><button id="touch-photo" class="gold" data-command="photo">Tirar foto</button></div></section>
+ <section id="touch-card" class="touch-card" role="dialog" aria-labelledby="touch-card-title">
+  <h2 id="touch-card-title">Asas &amp; Pesca</h2><p id="touch-card-text">Pilote o hidroavião, pouse no reservatório e pesque. Segure os botões para pilotar.</p>
+  <button id="touch-card-action" class="gold" disabled>Começar voo</button><button id="touch-fullscreen">Tela cheia</button>
+ </section>
+ <section id="touch-map-modal" class="touch-modal" role="dialog" aria-label="Mapa regional" hidden><div><header><strong>Mapa regional · Norte ↑</strong><button data-command="map:close">Fechar</button></header><canvas id="touch-map-canvas" width="768" height="540"></canvas><p>A seta amarela indica seu hidroavião.</p></div></section>
+ <section id="touch-photo-modal" class="touch-modal" role="dialog" aria-label="Foto do peixe" hidden><div><header><strong>Foto da captura</strong><button id="touch-photo-close">Fechar</button></header><img id="touch-photo-image" alt="Foto do peixe capturado"><a id="touch-photo-download" download="minha-pescaria.png">Salvar foto</a></div></section>
+ <div id="touch-rotate">Para enxergar melhor, vire o celular de lado.</div>
+</div>
+
+<script src="mobile.js?v=1"></script>
+<script>
+const canvas=document.getElementById('unity-canvas');
+const config={"dataUrl":"Build/WebGL.data","frameworkUrl":"Build/WebGL.framework.js","codeUrl":"Build/WebGL.wasm","streamingAssetsUrl":"StreamingAssets","companyName":"AsasPesca","productName":"Asas & Pesca","productVersion":"0.1","devicePixelRatio":1,"autoSyncPersistentDataPath":true};
+function showFailure(message){window.unityError=String(message);document.getElementById('loading').style.display='flex';document.getElementById('message').textContent='Não foi possível carregar o jogo. '+String(message);document.getElementById('progress').hidden=true;document.getElementById('percent').hidden=true;document.getElementById('retry').style.display='block';}
+config.showBanner=(message,type)=>{console[type==='error'?'error':'warn'](message);if(type==='error')showFailure(message);};
+const script=document.createElement('script');script.src="Build/WebGL.loader.js";
+script.onerror=()=>showFailure('Confira a conexão e tente novamente.');
+script.onload=()=>createUnityInstance(canvas,config,progress=>{document.getElementById('progress').value=progress;document.getElementById('percent').textContent=Math.round(progress*100)+'%';}).then(instance=>{
+window.unityInstance=instance;window.unityReady=true;if(window.AsasMobile)window.AsasMobile.ready(instance);document.getElementById('loading').style.display='none';
+const fullscreen=document.getElementById('fullscreen');fullscreen.disabled=false;fullscreen.onclick=()=>window.AsasMobile&&window.AsasMobile.enabled?window.AsasMobile.fullscreen():instance.SetFullscreen(1);
+canvas.addEventListener('pointerdown',()=>canvas.focus());
+canvas.addEventListener('keydown',event=>{if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(event.code))event.preventDefault();});
+}).catch(showFailure);
+document.body.appendChild(script);
+</script></body></html>
