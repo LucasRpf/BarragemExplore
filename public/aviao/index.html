@@ -53,10 +53,10 @@ footer{line-height:1.7;color:#bdcdc7;margin-top:12px;font-size:13px}footer p{mar
 <script src="mobile.js?v=3"></script>
 <script>
 const canvas=document.getElementById('unity-canvas');
-const config={"dataUrl":"Build/WebGL.data","frameworkUrl":"Build/WebGL.framework.js","codeUrl":"Build/WebGL.wasm","streamingAssetsUrl":"StreamingAssets","companyName":"AsasPesca","productName":"Asas & Pesca","productVersion":"0.1","devicePixelRatio":1,"autoSyncPersistentDataPath":true};
+const config={"dataUrl":"Build/WebGL.data?v=4","frameworkUrl":"Build/WebGL.framework.js?v=4","codeUrl":"Build/WebGL.wasm?v=4","streamingAssetsUrl":"StreamingAssets","companyName":"AsasPesca","productName":"Asas & Pesca","productVersion":"0.1","devicePixelRatio":1,"autoSyncPersistentDataPath":true};
 function showFailure(message){window.unityError=String(message);document.getElementById('loading').style.display='flex';document.getElementById('message').textContent='Não foi possível carregar o jogo. '+String(message);document.getElementById('progress').hidden=true;document.getElementById('percent').hidden=true;document.getElementById('retry').style.display='block';}
 config.showBanner=(message,type)=>{console[type==='error'?'error':'warn'](message);if(type==='error')showFailure(message);};
-const script=document.createElement('script');script.src="Build/WebGL.loader.js";
+const script=document.createElement('script');script.src="Build/WebGL.loader.js?v=4";
 script.onerror=()=>showFailure('Confira a conexão e tente novamente.');
 script.onload=()=>createUnityInstance(canvas,config,progress=>{document.getElementById('progress').value=progress;document.getElementById('percent').textContent=Math.round(progress*100)+'%';}).then(instance=>{
 window.unityInstance=instance;window.unityReady=true;if(window.AsasMobile)window.AsasMobile.ready(instance);document.getElementById('loading').style.display='none';
