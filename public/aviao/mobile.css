@@ -28,6 +28,8 @@ body.mobile canvas{touch-action:none}
 #touch-engine{position:absolute;right:max(10px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));display:grid;grid-template-columns:48px repeat(2,50px);grid-template-rows:repeat(2,50px);align-items:center;gap:6px}
 #touch-engine span{font-size:10px;text-align:right;text-shadow:0 1px 2px #000}
 #touch-engine button{font-size:23px;padding:4px}
+#touch-flight.taxiing #touch-dpad .up,#touch-flight.taxiing #touch-dpad .down{visibility:hidden}
+#touch-flight.taxiing #touch-engine span:nth-of-type(2),#touch-flight.taxiing #touch-engine span:nth-of-type(2)~button{visibility:hidden}
 #touch-fishing{position:absolute;bottom:max(48px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:240px;text-align:center}
 #touch-fish-action{min-width:190px;min-height:54px!important;font-size:16px!important}
 #touch-tension{background:var(--touch-bg);padding:8px 12px;border-radius:10px;margin-bottom:8px;text-align:left}

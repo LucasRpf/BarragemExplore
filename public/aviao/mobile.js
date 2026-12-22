@@ -37,7 +37,8 @@ function render(s){state=s;window.asasState=s;if(!enabled)return;$('touch-card-a
  $('touch-pause').textContent=s.paused?'Continuar':'Pausa';
  for(const id of ['touch-map','touch-pause','touch-restart'])$(id).disabled=!s.started;
  $('touch-minimap').hidden=!s.started||s.map;
- $('touch-flight').hidden=!s.started||s.paused||s.map||s.phase!=='Flight';
+ $('touch-flight').hidden=!s.started||s.paused||s.map||!['Flight','Landed'].includes(s.phase);
+ $('touch-flight').classList.toggle('taxiing',s.phase==='Landed');
  $('touch-map-modal').hidden=!s.map;
  const card=!s.started||s.paused||s.phase==='Failed';
  $('touch-card').hidden=!card||s.map;
