@@ -57,3 +57,4 @@ body.mobile canvas{touch-action:none}
 @media(orientation:portrait){#touch-rotate{display:block;position:absolute;top:155px;left:50%;transform:translateX(-50%);background:var(--touch-bg);border-radius:7px;padding:7px 12px;font-size:11px;width:240px;text-align:center}#touch-mission{width:45vw;max-height:115px}#touch-toolbar{gap:3px}#touch-toolbar button{padding:6px;min-width:44px;font-size:12px}#touch-stats{bottom:132px;font-size:10px}#touch-fishing,#touch-results{bottom:54px}}
 @media(max-height:360px) and (orientation:landscape){#touch-minimap{height:70px;width:94px;top:60px}#touch-mission{max-height:70px}#touch-dpad{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,46px)}#touch-engine{grid-template-columns:42px repeat(2,46px);grid-template-rows:repeat(2,46px)}}
 
+#touch-card-text{white-space:pre-line}

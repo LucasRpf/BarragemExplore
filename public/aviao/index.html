@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="icon" href="TemplateData/favicon.ico"><title>Asas &amp; Pesca — Jogue online</title><meta name="description" content="Pilote um hidroavião, explore o reservatório e pesque. Pilote e pesque no computador ou no celular.">
-<link rel="stylesheet" href="mobile.css?v=5"><style>
+<link rel="stylesheet" href="mobile.css?v=6"><style>
 *{box-sizing:border-box}body{margin:0;background:#0c1c26;color:#edf4ee;font:15px system-ui,sans-serif}
 main{max-width:1320px;margin:auto;padding:16px 20px}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;gap:16px}h1{font-size:22px;margin:0}button,a{color:inherit}button{background:#294439;border:1px solid #55735e;border-radius:6px;padding:9px 15px;cursor:pointer}button:disabled{opacity:.5;cursor:wait}
 #game{position:relative;width:100%;aspect-ratio:16/9;background:#132b36;border-radius:8px;overflow:hidden}
@@ -50,13 +50,13 @@ footer{line-height:1.7;color:#bdcdc7;margin-top:12px;font-size:13px}footer p{mar
  <div id="touch-rotate">Para enxergar melhor, vire o celular de lado.</div>
 </div>
 
-<script src="mobile.js?v=5"></script>
+<script src="mobile.js?v=6"></script>
 <script>
 const canvas=document.getElementById('unity-canvas');
-const config={"dataUrl":"Build/WebGL.data?v=5","frameworkUrl":"Build/WebGL.framework.js?v=5","codeUrl":"Build/WebGL.wasm?v=5","streamingAssetsUrl":"StreamingAssets","companyName":"AsasPesca","productName":"Asas & Pesca","productVersion":"0.1","devicePixelRatio":1,"autoSyncPersistentDataPath":true};
+const config={"dataUrl":"Build/WebGL.data?v=6","frameworkUrl":"Build/WebGL.framework.js?v=6","codeUrl":"Build/WebGL.wasm?v=6","streamingAssetsUrl":"StreamingAssets","companyName":"AsasPesca","productName":"Asas & Pesca","productVersion":"0.1","devicePixelRatio":1,"autoSyncPersistentDataPath":true};
 function showFailure(message){window.unityError=String(message);document.getElementById('loading').style.display='flex';document.getElementById('message').textContent='Não foi possível carregar o jogo. '+String(message);document.getElementById('progress').hidden=true;document.getElementById('percent').hidden=true;document.getElementById('retry').style.display='block';}
 config.showBanner=(message,type)=>{console[type==='error'?'error':'warn'](message);if(type==='error')showFailure(message);};
-const script=document.createElement('script');script.src="Build/WebGL.loader.js?v=5";
+const script=document.createElement('script');script.src="Build/WebGL.loader.js?v=6";
 script.onerror=()=>showFailure('Confira a conexão e tente novamente.');
 script.onload=()=>createUnityInstance(canvas,config,progress=>{document.getElementById('progress').value=progress;document.getElementById('percent').textContent=Math.round(progress*100)+'%';}).then(instance=>{
 window.unityInstance=instance;window.unityReady=true;if(window.AsasMobile)window.AsasMobile.ready(instance);document.getElementById('loading').style.display='none';

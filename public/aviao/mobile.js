@@ -30,7 +30,7 @@ function paintMap(){
 function render(s){state=s;window.asasState=s;if(!enabled)return;$('touch-card-action').disabled=false;
  const mode=[s.started,s.paused,s.map,s.phase,s.stage].join(':');
  if(lastMode&&lastMode!==mode&&holds.size){queueMicrotask(clear);}lastMode=mode;
- $('touch-title').textContent=!s.started?'Asas & Pesca':({Flight:'Aproxime-se para pousar',Landed:'Pouso realizado',Fishing:'Capture um tucunaré',Won:'Boa pescaria!',Failed:'Nova aproximação'}[s.phase]||'Asas & Pesca');
+ $('touch-title').textContent=!s.started?'Asas & Pesca':s.guide||({Flight:'Aproxime-se para pousar',Landed:'Pouso realizado',Fishing:'Pesca na barragem',Won:'Boa pescaria!',Failed:'Nova aproximação'}[s.phase]||'Asas & Pesca');
  const text=s.message||'Reduza para 30–70 km/h, baixe flaps ≥15° e desça suavemente.';
  $('touch-message').textContent=text.replaceAll('pressione Espaço','toque em Pescar').replaceAll('Pressione Espaço','Toque em Fisgar').replaceAll('Segure Espaço','Segure Recolher').replaceAll('Solte Espaço','Solte Recolher').replaceAll('R para reiniciar','Toque em ↻ para reiniciar');
  $('touch-stats').textContent=Math.round(s.speed)+' km/h · '+Math.round(s.altitude)+' m · Flaps '+s.flaps+'° · '+Math.round(s.throttle*100)+'%';
@@ -43,8 +43,8 @@ function render(s){state=s;window.asasState=s;if(!enabled)return;$('touch-card-a
  const card=!s.started||s.paused||s.phase==='Failed';
  $('touch-card').hidden=!card||s.map;
  $('touch-card').classList.toggle('failed',s.started&&!s.paused&&s.phase==='Failed');
- $('touch-card-title').textContent=!s.started?'Asas & Pesca':s.paused?'Jogo pausado':'Nova aproximação';
- $('touch-card-text').textContent=!s.started?'Pilote o hidroavião, pouse no reservatório e pesque. Você pode segurar dois botões ao mesmo tempo.':s.paused?'Toque em Continuar para voltar ao jogo.':text.replaceAll('R para reiniciar','Toque abaixo para reiniciar');
+ $('touch-card-title').textContent=!s.started?'Asas & Pesca':s.paused?'Diário de bordo':'Nova aproximação';
+ $('touch-card-text').textContent=!s.started?'Pilote o hidroavião, pouse no reservatório e pesque. Você pode segurar dois botões ao mesmo tempo.':s.paused?(s.logbook||'Jogo pausado'):text.replaceAll('R para reiniciar','Toque abaixo para reiniciar');
  cardAction=s.paused?'pause':'start';$('touch-card-action').textContent=s.paused?'Continuar':s.started?'Voar novamente':'Começar voo';
  const fishing=s.started&&!s.paused&&!s.map&&(s.phase==='Landed'||s.phase==='Fishing');
  $('touch-fishing').hidden=!fishing;
