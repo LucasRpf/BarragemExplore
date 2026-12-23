@@ -13,7 +13,7 @@ const shore=new Image();
 shore.onload=paintMap;
 shore.src='barragem.png';
 function paintMap(){
- const image=shore.naturalWidth?shore:mapImage;
+ const image=mapImage;
  if(!state||!image?.naturalWidth)return;
  const s=state,full=$('touch-map-canvas'),ctx=full.getContext('2d'),w=s.worldWidth,d=s.worldDepth;
  if(s.map){
@@ -33,7 +33,17 @@ function render(s){state=s;window.asasState=s;if(!enabled)return;$('touch-card-a
  $('touch-title').textContent=!s.started?'Asas & Pesca':s.guide||({Flight:'Aproxime-se para pousar',Landed:'Pouso realizado',Fishing:'Pesca na barragem',Won:'Boa pescaria!',Failed:'Nova aproximação'}[s.phase]||'Asas & Pesca');
  const text=s.message||'Reduza para 30–70 km/h, baixe flaps ≥15° e desça suavemente.';
  $('touch-message').textContent=text.replaceAll('pressione Espaço','toque em Pescar').replaceAll('Pressione Espaço','Toque em Fisgar').replaceAll('Segure Espaço','Segure Recolher').replaceAll('Solte Espaço','Solte Recolher').replaceAll('R para reiniciar','Toque em ↻ para reiniciar');
- $('touch-stats').textContent=Math.round(s.speed)+' km/h · '+Math.round(s.altitude)+' m · Flaps '+s.flaps+'° · '+Math.round(s.throttle*100)+'%';
+ const hud=$('touch-stats');
+ hud.hidden=!s.started||s.paused||s.map||!['Flight','Landed'].includes(s.phase);
+ if(!hud.hidden){
+  if(!hud.firstElementChild)hud.innerHTML='<div><b id="air-speed"></b> km/h</div><div>ALT <b id="air-alt"></b> m</div><div>Pot. <b id="air-power"></b><i></i></div><div>Flaps <b id="air-flaps"></b><i></i></div>';
+  $('air-speed').textContent=Math.round(s.speed);
+  $('air-alt').textContent=Math.round(s.altitude);
+  $('air-power').textContent=Math.round(s.throttle*100)+'%';
+  $('air-flaps').textContent=s.flaps+'°';
+  hud.style.setProperty('--power',s.throttle*100+'%');
+  hud.style.setProperty('--flaps',s.flaps/30*100+'%');
+ }
  $('touch-pause').textContent=s.paused?'Continuar':'Pausa';
  for(const id of ['touch-map','touch-pause','touch-restart'])$(id).disabled=!s.started;
  $('touch-minimap').hidden=!s.started||s.map;

@@ -58,3 +58,23 @@ body.mobile canvas{touch-action:none}
 @media(max-height:360px) and (orientation:landscape){#touch-minimap{height:70px;width:94px;top:60px}#touch-mission{max-height:70px}#touch-dpad{grid-template-columns:repeat(3,46px);grid-template-rows:repeat(2,46px)}#touch-engine{grid-template-columns:42px repeat(2,46px);grid-template-rows:repeat(2,46px)}}
 
 #touch-card-text{white-space:pre-line}
+
+#touch-stats:not([hidden]){display:flex;gap:10px;align-items:center;background:#061822eb;color:#c4d8df;font-variant-numeric:tabular-nums;border-left:3px solid #4befcf;padding:4px 10px;line-height:1.15}
+#touch-stats b{color:white;font-size:15px}
+#touch-stats #air-speed{color:#4befcf;font-size:23px}
+#touch-stats i{display:block;height:4px;margin-top:3px;background:linear-gradient(to right,#4befcf var(--power),#30505c var(--power))}
+#touch-stats div:last-child i{background:linear-gradient(to right,#ffcc54 var(--flaps),#30505c var(--flaps))}
+#touch-ui:has(.taxiing:not([hidden])) #touch-fishing{bottom:62px}
+@media(max-width:690px) and (orientation:landscape){
+ #touch-stats:not([hidden]){gap:5px;padding:3px 6px;font-size:10px}
+ #touch-stats b{font-size:12px}
+ #touch-stats #air-speed{font-size:17px}
+}
+@media(max-width:600px) and (orientation:landscape){
+ #touch-stats:not([hidden]){display:grid;grid-template-columns:repeat(2,auto)}
+ #touch-ui:has(.taxiing:not([hidden])) #touch-fishing{bottom:74px}
+}
+@media(orientation:portrait){#touch-stats:not([hidden]){bottom:194px;gap:6px}}
+@media(max-width:600px) and (orientation:landscape){
+ #touch-ui:has(.taxiing:not([hidden])) #touch-fish-action{min-width:0;width:clamp(120px,30vw,176px);min-height:40px!important;font-size:13px!important}
+}
